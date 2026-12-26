@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Су және калория</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_food">Food</string>
+    <string name="tab_water">Water</string>
+    <string name="food_diary">Күнделік</string>
+    <string name="food_search">Іздеу</string>
+
+    <string name="unit_kcal">%1$d ккал</string>
+    <string name="unit_ml">%1$d мл</string>
+    <string name="action_add">Қосу</string>
+    <string name="action_save">Сақтау</string>
+    <string name="action_cancel">Бас тарту</string>
+    <string name="error_title">Қате болды</string>
+    <string name="loading">Жүктелуде…</string>
+    <string name="action_retry">Қайталау</string>
+    <string name="action_delete">Өшіру</string>
+    <string name="action_change_goal">Мақсатты өзгерту</string>
+
+    <string name="error_no_internet">Интернет жоқ. Байланысты тексеріңіз.</string>
+    <string name="error_timeout">Сервер ұзақ жауап бермеді. Қайталап көріңіз.</string>
+    <string name="error_too_many">Сұраныс тым көп. Бір минуттан кейін қайталаңыз.</string>
+    <string name="error_server">Серверде қате болды. Кейінірек қайталаңыз.</string>
+    <string name="error_bad_response">Сервер жауабы түсініксіз болды.</string>
+
+    <string name="search_hint">Өнім атауы, мысалы: milk</string>
+    <string name="search_start">Өнімнің калориясын білу үшін атауын жазып, іздеуді басыңыз.</string>
+    <string name="search_empty">\"%1$s\" бойынша калориясы белгілі өнім табылмады.</string>
+    <string name="search_from_cache">Телефонда сақталған нәтиже көрсетілді.</string>
+    <string name="search_short_query">Кемінде 2 әріп жазыңыз.</string>
+    <string name="search_clear">Тазалау</string>
+    <string name="product_per_100">100 г: %1$d ккал</string>
+    <string name="product_macros">А %1$.1f · М %2$.1f · К %3$.1f г</string>
+
+    <string name="add_title">Күнделікке қосу</string>
+    <string name="add_grams">Мөлшері, г</string>
+    <string name="add_grams_error">1 мен 5000 арасындағы сан жазыңыз</string>
+    <string name="add_done">Күнделікке қосылды</string>
+
+    <string name="meal_breakfast">Таңғы ас</string>
+    <string name="meal_lunch">Түскі ас</string>
+    <string name="meal_dinner">Кешкі ас</string>
+    <string name="meal_snack">Жеңіл тамақ</string>
+
+    <string name="diary_prev_day">Алдыңғы күн</string>
+    <string name="diary_next_day">Келесі күн</string>
+    <string name="diary_meal_empty">Әзірге бос</string>
+    <string name="diary_edit">Жазбаны өзгерту</string>
+    <string name="meal_add">%1$s: өнім қосу</string>
+    <string name="diary_total">Барлығы</string>
+    <string name="diary_add_manual">Қолмен қосу</string>
+    <string name="diary_name">Тамақ атауы</string>
+    <string name="diary_kcal_100">100 г калориясы, ккал</string>
+    <string name="diary_name_error">Атауын жазыңыз</string>
+    <string name="diary_kcal_error">0 мен 900 арасындағы сан жазыңыз</string>
+    <string name="diary_entry">%1$d г · %2$d ккал</string>
+
+    <string name="water_progress">%1$d / %2$d мл</string>
+    <string name="water_add">+%1$d мл</string>
+    <string name="water_reduce">−%1$d мл</string>
+    <string name="water_percent">%1$d%%</string>
+    <string name="water_portion">Бір реттік мөлшер</string>
+    <string name="water_goal">Күндік су мақсаты, мл</string>
+    <string name="water_goal_error">500 мен 6000 арасындағы сан жазыңыз</string>
+    <string name="water_today">Бүгінгі жазбалар</string>
+    <string name="water_empty">Бүгін су жазылмаған.</string>
+    <string name="reminder_title">Су ішуді еске салу</string>
+    <string name="reminder_hint">Сағат 08:00 бен 22:00 арасында, мақсат орындалғанша</string>
+    <string name="reminder_interval">Әр %1$d сағат</string>
+    <string name="reminder_test">Хабарламаны тексеру</string>
+    <string name="reminder_no_permission">Хабарламаға рұқсат берілмеді. Оны телефон баптауынан қосыңыз.</string>
+    <string name="reminder_channel">Су еске салу</string>
+    <string name="notification_title">Су ішетін уақыт</string>
+    <string name="notification_text">Бүгін %1$d мл іштіңіз. Мақсатқа дейін %2$d мл қалды.</string>
+    <string name="notification_done">Бүгінгі су мақсаты орындалды!</string>
+
+    <string name="home_title">Бүгінгі баланс</string>
+    <string name="home_water">Су балансы</string>
+    <string name="home_left">ккал қалды</string>
+    <string name="home_over">ккал артық</string>
+    <string name="home_eaten">Желінді</string>
+    <string name="home_goal">Мақсат</string>
+    <string name="home_meals">Бүгінгі тамақ</string>
+    <string name="macro_protein">Ақуыз</string>
+    <string name="macro_fat">Май</string>
+    <string name="macro_carbs">Көмірсу</string>
+    <string name="macro_of">%1$d / %2$d г</string>
+    <string name="home_water_left">Мақсатқа дейін %1$d мл</string>
+    <string name="home_water_done">Мақсат орындалды</string>
+    <string name="home_week">Соңғы 7 күн, ккал</string>
+    <string name="home_kcal_goal">Күндік калория мақсаты</string>
+    <string name="home_kcal_goal_error">800 мен 6000 арасындағы сан жазыңыз</string>
+</resources>
