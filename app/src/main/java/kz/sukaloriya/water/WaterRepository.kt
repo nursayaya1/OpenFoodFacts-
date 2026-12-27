@@ -9,6 +9,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.time.Instant
 import java.time.LocalDate
 
@@ -19,6 +20,8 @@ data class WaterEntry(
     val amountMl: Int,
     val createdAtMillis: Long,
 )
+
+data class DayWater(val epochDay: Long, val amountMl: Int)
 
 @Dao
 interface WaterDao {
@@ -52,6 +55,15 @@ interface WaterDao {
         }
     }
 
+    @Query(
+        """
+        SELECT epochDay, SUM(amountMl) AS amountMl FROM water
+        WHERE epochDay BETWEEN :from AND :to
+        GROUP BY epochDay
+        """,
+    )
+    fun observeTotals(from: Long, to: Long): Flow<List<DayWater>>
+
     /** Жазба болмаса, SUM null қайтарады, COALESCE оны 0 етеді. */
     @Query("SELECT COALESCE(SUM(amountMl), 0) FROM water WHERE epochDay = :epochDay")
     suspend fun totalForDay(epochDay: Long): Int
@@ -60,6 +72,15 @@ interface WaterDao {
 class WaterRepository(private val dao: WaterDao) {
 
     fun observeDay(date: LocalDate): Flow<List<WaterEntry>> = dao.observeDay(date.toEpochDay())
+
+    /** [lastDay]-мен аяқталатын 7 күннің суы. Жазбасы жоқ күн 0 болып қайтады. */
+    fun observeWeek(lastDay: LocalDate): Flow<Map<LocalDate, Int>> {
+        val days = (6L downTo 0L).map { lastDay.minusDays(it) }
+        return dao.observeTotals(days.first().toEpochDay(), days.last().toEpochDay()).map { totals ->
+            val byDay = totals.associate { it.epochDay to it.amountMl }
+            days.associateWith { byDay[it.toEpochDay()] ?: 0 }
+        }
+    }
 
     suspend fun totalForDay(date: LocalDate): Int = dao.totalForDay(date.toEpochDay())
 

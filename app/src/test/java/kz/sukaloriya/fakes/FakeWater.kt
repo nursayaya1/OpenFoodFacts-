@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kz.sukaloriya.settings.Settings
 import kz.sukaloriya.settings.SettingsRepository
+import kz.sukaloriya.settings.UserProfile
+import kz.sukaloriya.water.DayWater
 import kz.sukaloriya.water.WaterDao
 import kz.sukaloriya.water.WaterEntry
 import kz.sukaloriya.water.reminder.ReminderScheduler
@@ -27,6 +29,12 @@ class FakeWaterDao : WaterDao {
     override fun observeDay(epochDay: Long): Flow<List<WaterEntry>> =
         entries.map { list -> list.filter { it.epochDay == epochDay }.reversed() }
 
+    override fun observeTotals(from: Long, to: Long): Flow<List<DayWater>> = entries.map { list ->
+        list.filter { it.epochDay in from..to }
+            .groupBy { it.epochDay }
+            .map { (day, items) -> DayWater(day, items.sumOf { it.amountMl }) }
+    }
+
     override suspend fun totalForDay(epochDay: Long) =
         entries.value.filter { it.epochDay == epochDay }.sumOf { it.amountMl }
 }
@@ -40,6 +48,8 @@ class FakeSettings : SettingsRepository {
 
     override suspend fun setReminder(enabled: Boolean, intervalHours: Int) =
         settings.update { it.copy(reminderEnabled = enabled, reminderIntervalHours = intervalHours) }
+
+    override suspend fun setProfile(profile: UserProfile) = settings.update { it.copy(profile = profile) }
 }
 
 class FakeScheduler : ReminderScheduler {

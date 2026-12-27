@@ -47,7 +47,7 @@ import java.time.format.DateTimeFormatter
 
 private val PORTIONS_ML = listOf(200, 250, 500)
 private val INTERVALS_HOURS = listOf(1, 2, 3)
-private val WATER_GOAL_RANGE = 500..6000
+val WATER_GOAL_RANGE = 500..6000
 private val TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm")
 
 @Composable

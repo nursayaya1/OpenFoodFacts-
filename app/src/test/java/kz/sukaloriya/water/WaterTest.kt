@@ -1,6 +1,7 @@
 package kz.sukaloriya.water
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -64,6 +65,23 @@ class WaterTest {
         viewModel.add(500)
         assertEquals(150, viewModel.state.value.percent)
         assertEquals(1f, viewModel.state.value.progress, 0.001f)
+    }
+
+    @Test
+    fun `week has water of seven days`() = runTest {
+        val today = LocalDate.now()
+        val water = WaterRepository(FakeWaterDao())
+        water.add(today, 250)
+        water.add(today, 500)
+        water.add(today.minusDays(6), 300)
+        water.add(today.minusDays(7), 999)
+
+        val week = water.observeWeek(today).first()
+
+        assertEquals(7, week.size)
+        assertEquals(750, week[today])
+        assertEquals(0, week[today.minusDays(1)])
+        assertEquals(1050, week.values.sum())
     }
 
     @Test
