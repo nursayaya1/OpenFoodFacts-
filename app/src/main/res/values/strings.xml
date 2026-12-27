@@ -5,6 +5,7 @@
     <string name="tab_home">Home</string>
     <string name="tab_food">Food</string>
     <string name="tab_water">Water</string>
+    <string name="tab_report">Report</string>
     <string name="food_diary">Күнделік</string>
     <string name="food_search">Іздеу</string>
 
@@ -26,7 +27,7 @@
     <string name="error_bad_response">Сервер жауабы түсініксіз болды.</string>
 
     <string name="search_hint">Өнім атауы, мысалы: milk</string>
-    <string name="search_start">Өнімнің калориясын білу үшін атауын жазып, іздеуді басыңыз.</string>
+    <string name="search_start">Өнімнің калориясын білу үшін атауын жазып, іздеуді басыңыз. Жиі жейтін өнімді ♡ белгісімен таңдаулыға сақтаңыз.</string>
     <string name="search_empty">\"%1$s\" бойынша калориясы белгілі өнім табылмады.</string>
     <string name="search_from_cache">Телефонда сақталған нәтиже көрсетілді.</string>
     <string name="search_short_query">Кемінде 2 әріп жазыңыз.</string>
@@ -89,7 +90,49 @@
     <string name="macro_of">%1$d / %2$d г</string>
     <string name="home_water_left">Мақсатқа дейін %1$d мл</string>
     <string name="home_water_done">Мақсат орындалды</string>
-    <string name="home_week">Соңғы 7 күн, ккал</string>
     <string name="home_kcal_goal">Күндік калория мақсаты</string>
     <string name="home_kcal_goal_error">800 мен 6000 арасындағы сан жазыңыз</string>
+
+    <string name="action_back">Артқа</string>
+    <string name="favorites_title">Таңдаулы өнімдер</string>
+    <string name="favorite_add">Таңдаулыға қосу</string>
+    <string name="favorite_remove">Таңдаулыдан алып тастау</string>
+
+    <string name="report_kcal">Соңғы 7 күн, ккал</string>
+    <string name="report_water">Соңғы 7 күн, су (мл)</string>
+    <string name="report_hint">Күнді бассаңыз, сол күннің есебі ашылады.</string>
+    <string name="report_kcal_of">%1$d / %2$d ккал</string>
+    <string name="report_unknown_macros">%1$d ккал тағамның ақуызы, майы мен көмірсуы белгісіз, сондықтан ол жоғарыдағы граммға кірмеді.</string>
+
+    <string name="profile_title">Менің профилім</string>
+    <string name="profile_no_name">Атыңызды жазыңыз</string>
+    <string name="profile_local">Дерек тек осы телефонда сақталады</string>
+    <string name="profile_edit">Профильді өзгерту</string>
+    <string name="profile_name">Аты</string>
+    <string name="profile_sex">Жынысы</string>
+    <string name="sex_female">Әйел</string>
+    <string name="sex_male">Ер</string>
+    <string name="profile_age">Жасы</string>
+    <string name="profile_age_error">18 бен 100 арасындағы сан жазыңыз</string>
+    <string name="profile_height">Бойы, см</string>
+    <string name="profile_height_error">120 мен 230 арасындағы сан жазыңыз</string>
+    <string name="profile_body">%1$d жас · %2$d см</string>
+    <string name="profile_activity">Қозғалыс деңгейі</string>
+    <string name="activity_low">Аз қозғаламын</string>
+    <string name="activity_light">Аптасына 1–3 жаттығу</string>
+    <string name="activity_medium">Аптасына 3–5 жаттығу</string>
+    <string name="activity_high">Аптасына 6–7 жаттығу</string>
+    <string name="profile_weight">Менің салмағым</string>
+    <string name="profile_weight_value">%1$.1f кг</string>
+    <string name="profile_weight_input">Бүгінгі салмақ, кг</string>
+    <string name="profile_weight_add">Жазу</string>
+    <string name="profile_weight_error">30 бен 300 арасындағы сан жазыңыз</string>
+    <string name="profile_weight_empty">Салмағыңызды жазып отырсаңыз, өзгеру графигі осы жерде шығады.</string>
+    <string name="profile_weight_one">График екінші күннен бастап шығады.</string>
+    <string name="profile_norm">Күндік калория нормасы</string>
+    <string name="profile_norm_empty">Нормасын есептеу үшін жынысын, жасын, бойын және салмағын толтырыңыз.</string>
+    <string name="profile_norm_hint">Миффлин–Сан Жеор формуласы бойынша салмақты сақтауға арналған шамамен алынған мән.</string>
+    <string name="profile_norm_apply">Мақсат етіп қою</string>
+    <string name="profile_norm_applied">Мақсатыңыз осы нормаға сай</string>
+    <string name="profile_goals">Менің калориям және мақсаттарым</string>
 </resources>

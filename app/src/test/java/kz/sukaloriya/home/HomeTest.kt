@@ -48,7 +48,6 @@ class HomeTest {
         assertEquals(Progress(500, 2000), state.water)
         assertEquals(500, state.mealKcal[Meal.LUNCH])
         assertEquals(0, state.mealKcal[Meal.DINNER])
-        assertEquals(listOf(100.0, 500.0), state.week.takeLast(2).map { it.second })
     }
 
     @Test

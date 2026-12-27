@@ -2,7 +2,6 @@ package kz.sukaloriya.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -44,14 +42,9 @@ import kz.sukaloriya.ui.CalorieArc
 import kz.sukaloriya.ui.GoalDialog
 import kz.sukaloriya.ui.LoadingView
 import kz.sukaloriya.ui.ProgressBar
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
-private val KCAL_GOAL_RANGE = 800..6000
-private val DAY_FORMAT = DateTimeFormatter.ofPattern("dd.MM")
-private const val MAX_BAR_HEIGHT = 96
+val KCAL_GOAL_RANGE = 800..6000
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel, onAddFood: (Meal) -> Unit) {
@@ -70,7 +63,6 @@ fun HomeScreen(viewModel: HomeViewModel, onAddFood: (Meal) -> Unit) {
         WaterCard(state.water, onAdd = viewModel::addWater, onReduce = viewModel::reduceWater)
         Text(stringResource(R.string.home_meals), style = MaterialTheme.typography.titleMedium)
         MealGrid(state.mealKcal, onAddFood)
-        WeekCard(state.week, state.kcal.goal)
     }
 
     if (showGoalDialog) {
@@ -236,38 +228,6 @@ private fun MealCard(meal: Meal, kcal: Int, onAdd: () -> Unit, modifier: Modifie
                 )
                 FilledTonalIconButton(onClick = onAdd) {
                     Icon(Icons.Default.Add, stringResource(R.string.meal_add, title))
-                }
-            }
-        }
-    }
-}
-
-/** Апталық диаграмма. Ең биік баған: мақсат пен ең көп күннің үлкені. */
-@Composable
-private fun WeekCard(week: List<Pair<LocalDate, Double>>, goal: Int) {
-    val max = maxOf(goal.toDouble(), week.maxOfOrNull { it.second } ?: 0.0)
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.home_week), style = MaterialTheme.typography.titleMedium)
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                week.forEach { (date, kcal) ->
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("${kcal.roundToInt()}", style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height((MAX_BAR_HEIGHT * (kcal / max)).toInt().coerceAtLeast(2).dp)
-                                .background(
-                                    MaterialTheme.colorScheme.primary,
-                                    RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp),
-                                ),
-                        )
-                        Text(date.format(DAY_FORMAT), style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                    }
                 }
             }
         }

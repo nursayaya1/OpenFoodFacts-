@@ -32,7 +32,6 @@ data class HomeUiState(
     val carbs: Progress = Progress(),
     val water: Progress = Progress(),
     val mealKcal: Map<Meal, Int> = emptyMap(),
-    val week: List<Pair<LocalDate, Double>> = emptyList(),
 )
 
 /** Калория мақсатын БЖУ граммына бөледі: ақуыз 20%, май 30%, көмірсу 50%. */
@@ -51,14 +50,13 @@ class HomeViewModel(
     today: Flow<LocalDate> = todayFlow(),
 ) : ViewModel() {
 
-    /** Төрт дерек көзінің кез келгені өзгерсе, экран өзі жаңарады. */
+    /** Үш дерек көзінің кез келгені өзгерсе, экран өзі жаңарады. */
     val state: StateFlow<HomeUiState> = today.flatMapLatest { date ->
         combine(
             diary.observeDay(date),
             water.observeDay(date),
             settings.settings,
-            diary.observeWeek(date),
-        ) { entries, drinks, goals, week ->
+        ) { entries, drinks, goals ->
             val goal = goals.calorieGoal
             HomeUiState(
                 isLoading = false,
@@ -70,7 +68,6 @@ class HomeViewModel(
                 mealKcal = Meal.entries.associateWith { meal ->
                     entries.filter { it.meal == meal }.sumOf { it.kcal }.roundToInt()
                 },
-                week = week,
             )
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
