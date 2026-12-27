@@ -7,6 +7,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import kz.sukaloriya.SuKaloriyaApp
 import kz.sukaloriya.diary.DiaryViewModel
 import kz.sukaloriya.home.HomeViewModel
+import kz.sukaloriya.profile.ProfileViewModel
+import kz.sukaloriya.report.ReportViewModel
 import kz.sukaloriya.search.SearchViewModel
 import kz.sukaloriya.water.WaterViewModel
 
@@ -18,4 +20,13 @@ val AppViewModelFactory = viewModelFactory {
     initializer { DiaryViewModel(container.diaryRepository) }
     initializer { WaterViewModel(container.waterRepository, container.settings, container.reminderScheduler) }
     initializer { HomeViewModel(container.diaryRepository, container.waterRepository, container.settings) }
+    initializer { ReportViewModel(container.diaryRepository, container.waterRepository, container.settings) }
+    initializer {
+        ProfileViewModel(
+            container.settings,
+            container.weightRepository,
+            container.diaryRepository,
+            container.waterRepository,
+        )
+    }
 }

@@ -9,6 +9,7 @@ import kz.sukaloriya.settings.SettingsRepository
 import kz.sukaloriya.water.WaterRepository
 import kz.sukaloriya.water.reminder.ReminderScheduler
 import kz.sukaloriya.water.reminder.WorkManagerReminderScheduler
+import kz.sukaloriya.weight.WeightRepository
 
 /** Қолмен жасалған DI: барлық ортақ объект осы жерде бір рет құрылады. */
 class AppContainer(context: Context) {
@@ -18,5 +19,6 @@ class AppContainer(context: Context) {
     val productRepository = ProductRepository(OpenFoodFactsApi.create(), database.productDao())
     val diaryRepository = DiaryRepository(database.diaryDao())
     val waterRepository = WaterRepository(database.waterDao())
+    val weightRepository = WeightRepository(database.weightDao())
     val reminderScheduler: ReminderScheduler = WorkManagerReminderScheduler(context)
 }
