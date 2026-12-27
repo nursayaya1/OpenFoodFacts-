@@ -12,8 +12,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -56,13 +57,16 @@ fun SearchScreen(
     onAdded: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val favorites by viewModel.favorites.collectAsStateWithLifecycle()
     var selected by remember { mutableStateOf<ProductEntity?>(null) }
 
     SearchContent(
         state = state,
+        favorites = favorites,
         onQueryChange = viewModel::onQueryChange,
         onSearch = viewModel::search,
         onProductClick = { selected = it },
+        onFavoriteClick = viewModel::toggleFavorite,
     )
 
     selected?.let { product ->
@@ -82,9 +86,11 @@ fun SearchScreen(
 @Composable
 private fun SearchContent(
     state: SearchUiState,
+    favorites: List<ProductEntity>,
     onQueryChange: (String) -> Unit,
     onSearch: () -> Unit,
     onProductClick: (ProductEntity) -> Unit,
+    onFavoriteClick: (ProductEntity) -> Unit,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val submit = {
@@ -125,10 +131,34 @@ private fun SearchContent(
         }
 
         val result = state.result
-        if (result == null) {
-            EmptyView(stringResource(R.string.search_start))
-        } else {
-            SearchResults(state.searchedQuery, result, submit, onProductClick)
+        when {
+            // Іздеу өрісі бос болса, таңдаулы өнімдер көрінеді.
+            result != null && state.query.isNotBlank() ->
+                SearchResults(state.searchedQuery, result, favorites, submit, onProductClick, onFavoriteClick)
+            favorites.isNotEmpty() -> Favorites(favorites, onProductClick, onFavoriteClick)
+            else -> EmptyView(stringResource(R.string.search_start))
+        }
+    }
+}
+
+@Composable
+private fun Favorites(
+    favorites: List<ProductEntity>,
+    onProductClick: (ProductEntity) -> Unit,
+    onFavoriteClick: (ProductEntity) -> Unit,
+) {
+    LazyColumn(
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item { Text(stringResource(R.string.favorites_title), style = MaterialTheme.typography.titleMedium) }
+        items(favorites, key = { it.barcode }) { product ->
+            ProductCard(
+                product = product,
+                isFavorite = true,
+                onClick = { onProductClick(product) },
+                onFavoriteClick = { onFavoriteClick(product) },
+            )
         }
     }
 }
@@ -137,8 +167,10 @@ private fun SearchContent(
 private fun SearchResults(
     query: String,
     result: SearchResult,
+    favorites: List<ProductEntity>,
     onRetry: () -> Unit,
     onProductClick: (ProductEntity) -> Unit,
+    onFavoriteClick: (ProductEntity) -> Unit,
 ) {
     val error = result.error?.let { stringResource(it.messageRes) }
     if (result.products.isEmpty()) {
@@ -169,13 +201,23 @@ private fun SearchResults(
             }
         }
         items(result.products, key = { it.barcode }) { product ->
-            ProductCard(product, onClick = { onProductClick(product) })
+            ProductCard(
+                product = product,
+                isFavorite = favorites.any { it.barcode == product.barcode },
+                onClick = { onProductClick(product) },
+                onFavoriteClick = { onFavoriteClick(product) },
+            )
         }
     }
 }
 
 @Composable
-private fun ProductCard(product: ProductEntity, onClick: () -> Unit) {
+private fun ProductCard(
+    product: ProductEntity,
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    onFavoriteClick: () -> Unit,
+) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
             Modifier.padding(16.dp),
@@ -213,7 +255,13 @@ private fun ProductCard(product: ProductEntity, onClick: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            Icon(Icons.Default.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            IconButton(onClick = onFavoriteClick) {
+                Icon(
+                    if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    stringResource(if (isFavorite) R.string.favorite_remove else R.string.favorite_add),
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }

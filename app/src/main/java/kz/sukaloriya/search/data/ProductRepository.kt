@@ -17,6 +17,16 @@ class ProductRepository(
     private val api: OpenFoodFactsApi,
     private val dao: ProductDao,
 ) {
+    val favorites: Flow<List<ProductEntity>> = dao.observeFavorites()
+
+    suspend fun setFavorite(barcode: String, favorite: Boolean) {
+        if (favorite) {
+            dao.insertFavorite(FavoriteProduct(barcode, System.currentTimeMillis()))
+        } else {
+            dao.deleteFavorite(barcode)
+        }
+    }
+
     fun search(rawQuery: String): Flow<SearchResult> = flow {
         val query = normalizeQuery(rawQuery)
 

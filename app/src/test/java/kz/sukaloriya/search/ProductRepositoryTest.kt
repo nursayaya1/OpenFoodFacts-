@@ -1,5 +1,6 @@
 package kz.sukaloriya.search
 
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -62,6 +63,20 @@ class ProductRepositoryTest {
         assertEquals(AppError.NO_INTERNET, results.last().error)
         assertEquals(2, results.last().products.size)
         assertTrue(results.last().fromCache)
+    }
+
+    @Test
+    fun `favorite survives a new search and can be removed`() = runBlocking {
+        server.enqueue(MockResponse().setBody(MILK_JSON))
+        server.enqueue(MockResponse().setBody(MILK_JSON))
+        val kefir = repository.search("milk").last().products[1]
+
+        repository.setFavorite(kefir.barcode, favorite = true)
+        repository.search("milk").last()
+        assertEquals(listOf("Kefir"), repository.favorites.first().map { it.name })
+
+        repository.setFavorite(kefir.barcode, favorite = false)
+        assertTrue(repository.favorites.first().isEmpty())
     }
 
     @Test

@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kz.sukaloriya.diary.data.DiaryRepository
@@ -33,6 +35,9 @@ class SearchViewModel(
     private val _state = MutableStateFlow(SearchUiState())
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
+    val favorites: StateFlow<List<ProductEntity>> = products.favorites
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     private var searchJob: Job? = null
 
     fun onQueryChange(query: String) {
@@ -52,6 +57,12 @@ class SearchViewModel(
                 _state.update { it.copy(searchedQuery = query, result = result) }
             }
         }
+    }
+
+    /** Таңдаулыда болса алып тастайды, болмаса қосады. */
+    fun toggleFavorite(product: ProductEntity) {
+        val isFavorite = favorites.value.any { it.barcode == product.barcode }
+        viewModelScope.launch { products.setFavorite(product.barcode, !isFavorite) }
     }
 
     fun addToDiary(date: LocalDate, product: ProductEntity, grams: Int, meal: Meal) {
