@@ -13,11 +13,11 @@ class DiaryRepository(private val dao: DiaryDao) {
     fun observeDay(date: LocalDate): Flow<List<DiaryEntry>> = dao.observeDay(date.toEpochDay())
 
     /** [lastDay]-мен аяқталатын 7 күн. Жазбасы жоқ күн 0 болып қайтады. */
-    fun observeWeek(lastDay: LocalDate): Flow<List<Pair<LocalDate, Double>>> {
+    fun observeWeek(lastDay: LocalDate): Flow<List<DayNutrition>> {
         val days = (6L downTo 0L).map { lastDay.minusDays(it) }
-        return dao.observeCalories(days.first().toEpochDay(), days.last().toEpochDay()).map { totals ->
-            val byDay = totals.associate { it.epochDay to it.kcal }
-            days.map { it to (byDay[it.toEpochDay()] ?: 0.0) }
+        return dao.observeNutrition(days.first().toEpochDay(), days.last().toEpochDay()).map { totals ->
+            val byDay = totals.associateBy { it.epochDay }
+            days.map { byDay[it.toEpochDay()] ?: DayNutrition(it.toEpochDay()) }
         }
     }
 

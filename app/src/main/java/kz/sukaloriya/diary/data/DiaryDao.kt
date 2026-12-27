@@ -45,7 +45,15 @@ data class DiaryEntry(
     val carbs: Double,
 )
 
-data class DayCalories(val epochDay: Long, val kcal: Double)
+/** Бір күннің қосындысы. [kcalWithoutMacros]: БЖУ-ы белгісіз (қолмен енгізілген) тағамның калориясы. */
+data class DayNutrition(
+    val epochDay: Long,
+    val kcal: Double = 0.0,
+    val protein: Double = 0.0,
+    val fat: Double = 0.0,
+    val carbs: Double = 0.0,
+    val kcalWithoutMacros: Double = 0.0,
+)
 
 @Dao
 interface DiaryDao {
@@ -64,10 +72,16 @@ interface DiaryDao {
 
     @Query(
         """
-        SELECT epochDay, SUM(kcal) AS kcal FROM diary
+        SELECT epochDay,
+            SUM(kcal) AS kcal,
+            SUM(protein) AS protein,
+            SUM(fat) AS fat,
+            SUM(carbs) AS carbs,
+            SUM(CASE WHEN protein + fat + carbs = 0 THEN kcal ELSE 0 END) AS kcalWithoutMacros
+        FROM diary
         WHERE epochDay BETWEEN :from AND :to
         GROUP BY epochDay
         """,
     )
-    fun observeCalories(from: Long, to: Long): Flow<List<DayCalories>>
+    fun observeNutrition(from: Long, to: Long): Flow<List<DayNutrition>>
 }

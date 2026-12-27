@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kz.sukaloriya.diary.data.DayNutrition
 import kz.sukaloriya.diary.data.DiaryRepository
 import kz.sukaloriya.diary.data.Meal
 import kz.sukaloriya.fakes.FakeDiaryDao
@@ -44,9 +45,9 @@ class DiaryTest {
         val week = repository.observeWeek(today).first()
 
         assertEquals(7, week.size)
-        assertEquals(today.minusDays(6) to 250.0, week.first())
-        assertEquals(today to 450.0, week.last())
-        assertTrue(week.subList(1, 6).all { it.second == 0.0 })
+        assertEquals(DayNutrition(today.minusDays(6).toEpochDay(), kcal = 250.0, kcalWithoutMacros = 250.0), week.first())
+        assertEquals(450.0, week.last().kcal, 0.01)
+        assertTrue(week.subList(1, 6).all { it.kcal == 0.0 })
     }
 
     @Test
